@@ -1,0 +1,11 @@
+
+//  OSLab
+//  Copyright (c) 2026 Fooxygen.
+//  Licensed under the MIT License.
+
+#pragma once
+
+namespace tui {
+    
+    void MenuRun();
+}
