@@ -8,6 +8,7 @@
 
 #include "tui/terminal.hpp"
 #include "tui/menu.hpp"
+#include "lab1/lab1.hpp"
 #include "lab3/lab3.hpp"
 
 namespace tui {
@@ -49,10 +50,13 @@ namespace tui {
                 break;
             }
 
-            if (text == "3") {
+            if (text == "1") {
+                lab1::LabRun();
+            }
+            else if (text == "3") {
                 lab3::LabRun();
             }
-            else if (text == "1" || text == "2") {
+            else if (text == "2") {
                 notice = "Not implemented yet";
             }
             else if (text == "0") {

@@ -124,7 +124,7 @@ namespace lab3 {
         std::string row = RowBuild(label, right);
 
         if (selected == index) {
-            tui::TerminalLinePrint(row, tui::Highlight::Cyan);
+            tui::TerminalLinePrint(row, tui::Highlight::Magenta);
         }
         else {
             std::cout << row << "\n";

@@ -13,6 +13,10 @@ add_executable(oslab
     tui/terminal.cpp
     tui/menu.cpp
 
+    lab1/scheduler/scheduler.cpp
+    lab1/view/view.cpp
+    lab1/lab1.cpp
+
     lab3/scheduler/scheduler.cpp
     lab3/view/view.cpp
     lab3/lab3.cpp
