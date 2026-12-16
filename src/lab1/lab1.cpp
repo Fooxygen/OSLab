@@ -54,7 +54,7 @@ namespace lab1 {
             if (priority < Priority_Min || priority > Priority_Max ||
                 time < Time_Min || time > Time_Max) {
                 error = std::format(
-                    "Invalid value, expected priority {} - {} and time {} - {}",
+                    "Invalid value, expected: priority {} - {} and time {} - {}",
                     Priority_Min, Priority_Max,
                     Time_Min, Time_Max
                 );

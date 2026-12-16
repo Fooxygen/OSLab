@@ -17,6 +17,10 @@ add_executable(oslab
     lab1/view/view.cpp
     lab1/lab1.cpp
 
+    lab2/allocator/allocator.cpp
+    lab2/view/view.cpp
+    lab2/lab2.cpp
+
     lab3/scheduler/scheduler.cpp
     lab3/view/view.cpp
     lab3/lab3.cpp

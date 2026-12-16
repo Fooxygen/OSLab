@@ -65,7 +65,7 @@ namespace lab3 {
             if (!CountParse(text, value) ||
                 value < Requests_Min || value > Requests_Max) {
                 error = std::format(
-                    "Invalid value, expected {} - {}",
+                    "Invalid value, expected: {} - {}",
                     Requests_Min, Requests_Max
                 );
                 continue;
@@ -95,7 +95,7 @@ namespace lab3 {
             if (!CountParse(text, value) ||
                 value < NStepScan_Min || value > NStepScan_Max) {
                 error = std::format(
-                    "Invalid value, expected {} - {}",
+                    "Invalid value, expected: {} - {}",
                     NStepScan_Min, NStepScan_Max
                 );
                 continue;

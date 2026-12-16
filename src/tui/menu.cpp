@@ -9,6 +9,7 @@
 #include "tui/terminal.hpp"
 #include "tui/menu.hpp"
 #include "lab1/lab1.hpp"
+#include "lab2/lab2.hpp"
 #include "lab3/lab3.hpp"
 
 namespace tui {
@@ -26,7 +27,7 @@ namespace tui {
         std::cout << " ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝╚═════╝ \n\n";
         std::cout << "Select an experiment\n\n";
         std::cout << "[1] Processor Scheduling\n";
-        std::cout << "[2] Experiment 2\n";
+        std::cout << "[2] Memory Allocation\n";
         std::cout << "[3] Disk Scheduling\n";
         std::cout << "[0] Exit\n\n";
 
@@ -53,11 +54,11 @@ namespace tui {
             if (text == "1") {
                 lab1::LabRun();
             }
+            else if (text == "2") {
+                lab2::LabRun();
+            }
             else if (text == "3") {
                 lab3::LabRun();
-            }
-            else if (text == "2") {
-                notice = "Not implemented yet";
             }
             else if (text == "0") {
                 break;

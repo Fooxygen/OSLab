@@ -4,6 +4,7 @@
 //  Licensed under the MIT License.
 
 #include <iostream>
+#include <string>
 #include <string_view>
 
 #include <windows.h>
@@ -22,6 +23,38 @@ namespace tui {
 
     void TerminalClear() {
         std::cout << "\033[2J\033[H" << std::flush;
+    }
+
+    static COORD cursor_saved_ = {0, 0};
+
+    void TerminalCursorMove(int row, int col) {
+        std::cout << "\033[" << row << ";" << col << "H" << std::flush;
+    }
+
+    void TerminalCursorSave() {
+        std::cout << std::flush;
+        HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+        CONSOLE_SCREEN_BUFFER_INFO info;
+        if (handle != INVALID_HANDLE_VALUE &&
+            GetConsoleScreenBufferInfo(handle, &info)) {
+            cursor_saved_ = info.dwCursorPosition;
+        }
+    }
+
+    void TerminalCursorRestore() {
+        std::cout << std::flush;
+        HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+        if (handle != INVALID_HANDLE_VALUE) {
+            SetConsoleCursorPosition(handle, cursor_saved_);
+        }
+    }
+
+    void TerminalClearLine() {
+        std::cout << "\033[2K" << std::flush;
+    }
+
+    void TerminalClearBelow() {
+        std::cout << "\033[J" << std::flush;
     }
 
     void TerminalPrint(std::string_view text, Highlight highlight) {
@@ -51,6 +84,10 @@ namespace tui {
         std::cout << "\n";
     }
 
+    void TerminalColorPrint(std::string_view text, int color) {
+        std::cout << "\033[38;5;" << color << "m" << text << "\033[0m";
+    }
+
     Key KeyRead() {
         int ch = _getch();
         if (ch == 0 || ch == 224) {
@@ -77,8 +114,51 @@ namespace tui {
             case 'E':
                 return Key::Edit;
 
+            case 'a':
+            case 'A':
+                return Key::Allocate;
+
+            case 'f':
+            case 'F':
+                return Key::Free;
+
+            case 'r':
+            case 'R':
+                return Key::Reset;
+
             default:
                 return Key::Unknown;
+        }
+    }
+
+    bool LineRead(std::string& text) {
+        text.clear();
+
+        while (true) {
+            int ch = _getch();
+
+            if (ch == 0 || ch == 224) {
+                _getch();
+                continue;
+            }
+            if (ch == 27) {
+                return false;
+            }
+            if (ch == '\r' || ch == '\n') {
+                std::cout << "\n" << std::flush;
+                return true;
+            }
+            if (ch == '\b' || ch == 127) {
+                if (!text.empty()) {
+                    text.pop_back();
+                    std::cout << "\b \b" << std::flush;
+                }
+                continue;
+            }
+            if (ch >= 32 && ch <= 126) {
+                text += (char)ch;
+                std::cout << (char)ch << std::flush;
+            }
         }
     }
 }

@@ -45,11 +45,10 @@ namespace lab1 {
             size_t index_current = (size_t)(current - processes_.data());
             bool is_before = false;
 
-            if (process->priority_ > current->priority_) {
+            if      (process->priority_ > current->priority_) {
                 is_before = true;
             }
-            else if (process->priority_ == current->priority_ &&
-                     index_new < index_current) {
+            else if (process->priority_ == current->priority_ && index_new < index_current) {
                 is_before = true;
             }
 

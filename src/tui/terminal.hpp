@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include <string>
 #include <string_view>
 
 namespace tui {
@@ -29,12 +30,22 @@ namespace tui {
         Enter,
         Space,
         Edit,
+        Allocate,
+        Free,
+        Reset,
         Back
     };
 
     void TerminalInit();
     void TerminalClear();
+    void TerminalCursorMove(int row, int col);
+    void TerminalCursorSave();
+    void TerminalCursorRestore();
+    void TerminalClearLine();
+    void TerminalClearBelow();
     void TerminalPrint(std::string_view text, Highlight highlight = Highlight::Default);
     void TerminalLinePrint(std::string_view text, Highlight highlight = Highlight::Default);
+    void TerminalColorPrint(std::string_view text, int color);
     Key  KeyRead();
+    bool LineRead(std::string& text);
 }
