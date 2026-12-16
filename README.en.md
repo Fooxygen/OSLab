@@ -23,10 +23,11 @@ English |
 
 ## About the Repository
 
-OSLab is the laboratory repository for the Operating Systems course at the School of Computer Science and Engineering, Tianjin University of Technology.
+OSLab is the laboratory repository for the Operating Systems course at **the School of Computer Science and Engineering, Tianjin University of Technology**.
 
-OSLab uses C++ to simulate processor scheduling, memory allocation and reclamation, and disk scheduling algorithms in operating systems. The repository mainly contains the implementations of these course experiments. Currently completed:
+OSLab uses C++ to simulate **processor scheduling, memory allocation and reclamation, and disk scheduling algorithms** in operating systems. The repository mainly contains the implementations of these course experiments. Currently completed:
 
+- Experiment 1: processor scheduling algorithm simulation (dynamic priority algorithm);
 - Experiment 3: disk scheduling algorithm simulation (FCFS, SSTF, SCAN, CSCAN, NStepSCAN).
 
 To build and run the program, refer to **Build & Run** below.
@@ -39,6 +40,9 @@ To build and run the program, refer to **Build & Run** below.
 | - | - |
 | `src/common/` | Random utilities |
 | `src/tui/` | Terminal control, color highlighting, key input, and main menu |
+| `src/lab1/defs/` | Experiment 1: data structures and default parameters |
+| `src/lab1/scheduler/` | Experiment 1: implementation of dynamic priority scheduling algorithm |
+| `src/lab1/view/` | Experiment 1: pages and step-by-step playback display |
 | `src/lab3/defs/` | Experiment 3: data structures and default parameters |
 | `src/lab3/scheduler/` | Experiment 3: implementation of five disk scheduling algorithms |
 | `src/lab3/view/` | Experiment 3: pages and playback display |
