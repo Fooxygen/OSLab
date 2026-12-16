@@ -159,7 +159,8 @@ namespace lab3 {
         std::cout << "Set the request sequence length.\n\n";
         std::cout << std::format("Range    : {} - {}\n", Requests_Min, Requests_Max);
         std::cout << std::format("Default  : {}\n", Requests_Default);
-        std::cout << std::format("Current  : {}\n\n", requests);
+        std::cout << std::format("Current  : {}\n", requests);
+        std::cout << "Input    : new length (empty keeps current)\n\n";
 
         if (!error.empty()) {
             tui::TerminalLinePrint(error, tui::Highlight::Red);
@@ -176,7 +177,8 @@ namespace lab3 {
         std::cout << "Set N for NStepScan.\n\n";
         std::cout << std::format("Range    : {} - {}\n", NStepScan_Min, NStepScan_Max);
         std::cout << std::format("Default  : {}\n", NStepScan_Default);
-        std::cout << std::format("Current  : {}\n\n", n_step);
+        std::cout << std::format("Current  : {}\n", n_step);
+        std::cout << "Input    : new N (empty keeps current)\n\n";
 
         if (!error.empty()) {
             tui::TerminalLinePrint(error, tui::Highlight::Red);
