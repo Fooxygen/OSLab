@@ -17,6 +17,7 @@ namespace tui {
         SetConsoleOutputCP(CP_UTF8);
         SetConsoleCP(CP_UTF8);
         std::cout << "\033[8;24;120t" << std::flush;
+        std::cout << "\033]0;OSLab\007" << std::flush;
     }
 
     void TerminalClear() {
